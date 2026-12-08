@@ -1,6 +1,7 @@
 node_modules/
 target/
 dist/
+npm/
 .cache/
 *.tgz
 *.node
