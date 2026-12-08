@@ -6,12 +6,12 @@
     "build": "pnpm --filter font-shard build && pnpm --filter vite-font-shard build",
     "fmt": "oxfmt -c oxfmt.config.ts --write",
     "fmt:check": "oxfmt -c oxfmt.config.ts --check",
-    "lint": "pnpm --filter font-shard lint && pnpm --filter vite-font-shard lint",
+    "lint": "pnpm --filter font-shard lint && pnpm --filter font-shard build && pnpm --filter vite-font-shard lint",
     "pack:check": "pnpm --filter font-shard pack:check && pnpm --filter vite-font-shard pack:check",
     "release:check": "pnpm --filter font-shard release:check",
     "smoke": "pnpm --filter font-shard smoke",
     "test": "pnpm --filter font-shard test && pnpm --filter font-shard build && pnpm --filter vite-font-shard test",
-    "typecheck": "pnpm --filter font-shard typecheck && pnpm --filter vite-font-shard typecheck"
+    "typecheck": "pnpm --filter font-shard typecheck && pnpm --filter font-shard build && pnpm --filter vite-font-shard typecheck"
   },
   "devDependencies": {
     "oxfmt": "catalog:"
