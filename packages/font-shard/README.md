@@ -231,6 +231,9 @@ plugin's `workspace:*` dependency becomes an exact dependency on that same `font
 manifest. Platform package versions and the native package's `optionalDependencies` are generated only inside the
 release runner.
 
+npm authentication uses Trusted Publishing through GitHub Actions OIDC. The publish job has `id-token: write` and does
+not use a long-lived npm token; the trusted publisher configured on npm must reference this repository's `CI.yml`.
+
 ## Origin and credits
 
 `font-shard` originated from [KonghaYao/cn-font-split](https://github.com/KonghaYao/cn-font-split), created by

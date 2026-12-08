@@ -186,7 +186,6 @@ jobs:
         with:
           node-version: 26
           cache: pnpm
-          registry-url: https://registry.npmjs.org/
       - run: pnpm install --frozen-lockfile
       - name: Resolve release version
         id: release-version
@@ -201,16 +200,10 @@ jobs:
       - run: pnpm --filter font-shard artifacts
       - run: node packages/font-shard/scripts/prepare-release.mjs --require-all
       - run: pnpm --filter font-shard exec napi pre-publish --dry-run --tag-style npm --root-publisher pnpm
-      - name: Check npm authentication
-        run: npm whoami
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Publish native packages, Vite plugin, and GitHub release
         working-directory: packages/font-shard
         run: |
-          npm config set provenance true
           pnpm publish --no-git-checks --access public --tag ${{ steps.release-version.outputs.npm-tag }}
           pnpm --filter vite-font-shard publish --no-git-checks --access public --tag ${{ steps.release-version.outputs.npm-tag }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
