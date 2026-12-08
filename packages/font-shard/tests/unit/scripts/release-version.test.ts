@@ -40,6 +40,12 @@ describe('release version resolution', () => {
     )
   })
 
+  it('rejects a Vite plugin version that differs from the native package', () => {
+    expect(() => resolveReleaseVersion('1.2.3', '1.2.3', 'v1.2.3', '1.2.2')).toThrow(
+      'vite-font-shard version 1.2.2 does not match font-shard version 1.2.3',
+    )
+  })
+
   it('rejects invalid package versions before publishing', () => {
     expect(() => resolveReleaseVersion('1.2', '1.2', 'v1.2')).toThrow('package.json version is not valid semver')
     expect(() => resolveReleaseVersion('01.2.3', '01.2.3')).toThrow('package.json version is not valid semver')

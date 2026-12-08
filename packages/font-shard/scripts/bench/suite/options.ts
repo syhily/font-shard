@@ -40,7 +40,7 @@ results.json, deployed-package.json) and the generated blocks of BENCHMARK.md.
   --font <label>=<path>       benchmark this font instead of the two production fonts;
                               repeatable, the first font is the primary one
   --work-dir <dir>            scratch directory for packages and cargo targets
-                              (default: target/bench)
+                              (default: packages/font-shard/target/bench)
   --threads <n>               Rayon threads for slicing-time runs (default: ${DEFAULT_THREADS})
   --skip <stage,...>          skip stages: ${STAGES.join(', ')}
   --quick                     fewer samples: a smoke run of the whole pipeline

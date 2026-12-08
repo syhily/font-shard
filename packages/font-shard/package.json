@@ -1,0 +1,107 @@
+{
+  "name": "font-shard",
+  "version": "1.0.0",
+  "description": "High-performance font subsetting and slicing for CJK and other large fonts, powered by Rust and Node-API.",
+  "keywords": [
+    "chinese-font",
+    "cjk",
+    "font",
+    "font-split",
+    "font-subset",
+    "fonts",
+    "napi",
+    "rust",
+    "unicode-range",
+    "woff2"
+  ],
+  "homepage": "https://github.com/syhily/font-shard/tree/main/packages/font-shard#readme",
+  "bugs": {
+    "url": "https://github.com/syhily/font-shard/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Yufan Sheng <syhily@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syhily/font-shard.git",
+    "directory": "packages/font-shard"
+  },
+  "files": [
+    "dist/binding.js",
+    "dist/binding.d.ts",
+    "LICENSE",
+    "CREDIT",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/binding.js",
+  "types": "./dist/binding.d.ts",
+  "imports": {
+    "#scripts/*": "./scripts/*",
+    "#tests/*": "./tests/*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/binding.d.ts",
+      "default": "./dist/binding.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "artifacts": "napi artifacts --output-dir ../../artifacts",
+    "bench": "vite-node scripts/bench.ts",
+    "build": "node scripts/clean.mjs && napi build --platform --release --esm --js-package-name font-shard --js binding.js --dts binding.d.ts --output-dir dist",
+    "cjk-tables:generate": "vite-node scripts/gen-cjk-tables.ts",
+    "cjk-tables:update": "pnpm run cjk-tables:generate && pnpm run test && pnpm run build",
+    "corpus:build": "vite-node scripts/corpus.ts build",
+    "corpus:download": "vite-node scripts/corpus.ts download",
+    "corpus:generate": "vite-node scripts/corpus.ts generate",
+    "corpus:update": "pnpm run corpus:generate && pnpm run test && pnpm run build",
+    "fixture:blog": "vite-node scripts/corpus.ts blog-pages",
+    "fmt": "oxfmt -c oxfmt.config.ts --write",
+    "fmt:check": "oxfmt -c oxfmt.config.ts --check",
+    "lint": "cargo fmt --check && cargo clippy --all-targets -- -D warnings && pnpm run typecheck",
+    "pack:check": "pnpm pack --dry-run",
+    "pagecost:report": "cargo test --release --test page_cost page_cost_font_report -- --ignored --nocapture",
+    "pagecost:sweep": "cargo test --release --features bench --test page_cost page_cost_lambda_sweep -- --ignored --nocapture",
+    "prepublishOnly": "napi pre-publish -t npm --root-publisher pnpm",
+    "release:check": "vite-node scripts/check-release-version.ts",
+    "scripts:test": "vitest run tests/unit",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "cargo test && pnpm run scripts:test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "catalog:",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "opencc-js": "catalog:",
+    "oxfmt": "catalog:",
+    "sharp": "catalog:",
+    "typescript": "catalog:",
+    "vite-node": "catalog:",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  },
+  "napi": {
+    "binaryName": "font-shard",
+    "dtsHeader": "/* oxlint-disable no-duplicate-type-constituents */\n/* oxfmt-ignore */",
+    "targets": [
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc",
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-unknown-linux-musl",
+      "aarch64-unknown-linux-musl"
+    ]
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

@@ -63,12 +63,12 @@ describe('the commit stamp of a run', () => {
     const first = git('rev-parse', '--short', 'HEAD')
     expect(gitCommit(scratch)).toBe(first)
 
-    write('benchmark/results.json')
-    write('BENCHMARK.md')
+    write('packages/font-shard/benchmark/results.json')
+    write('packages/font-shard/BENCHMARK.md')
     write('README.md')
     expect(gitCommit(scratch)).toBe(first)
 
-    write('src/lib.rs')
+    write('packages/font-shard/src/lib.rs')
     expect(gitCommit(scratch)).toBe(`${first}-dirty`)
 
     git('add', '.')
@@ -76,14 +76,14 @@ describe('the commit stamp of a run', () => {
     const second = git('rev-parse', '--short', 'HEAD')
     expect(gitCommit(scratch)).toBe(second)
 
-    write('BENCHMARK.md', 'redrawn')
-    write('benchmark/results.json', 'redrawn')
+    write('packages/font-shard/BENCHMARK.md', 'redrawn')
+    write('packages/font-shard/benchmark/results.json', 'redrawn')
     expect(gitCommit(scratch)).toBe(second)
 
-    write('scripts/bench/suite/run.ts', 'edited')
+    write('packages/font-shard/scripts/bench/suite/run.ts', 'edited')
     expect(gitCommit(scratch)).toBe(`${second}-dirty`)
 
-    write('src/lib.rs', 'edited')
+    write('packages/font-shard/src/lib.rs', 'edited')
     expect(gitCommit(scratch)).toBe(`${second}-dirty`)
   })
 

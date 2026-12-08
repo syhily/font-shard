@@ -8,7 +8,7 @@ describe('fonts benchmark options', () => {
   it('defaults to the production fonts, the repository data directory and 8 threads', () => {
     const options = parseOptions([])
     expect(options.dataDir).toBe(resolve(repoRoot, 'data'))
-    expect(options.workDir).toBe(resolve(repoRoot, 'target/bench'))
+    expect(options.workDir).toBe(resolve(repoRoot, 'packages/font-shard/target/bench'))
     expect(options.fonts.map((font) => font.file)).toEqual(['calendar.ttf', 'og.ttf'])
     expect(options.threads).toBe(8)
     expect(options.skip).toEqual([])

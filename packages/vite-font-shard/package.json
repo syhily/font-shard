@@ -1,0 +1,69 @@
+{
+  "name": "vite-font-shard",
+  "version": "1.0.0",
+  "description": "Split large fonts into browser-ready WOFF2 shards during Vite development and builds.",
+  "keywords": [
+    "cjk",
+    "font",
+    "font-split",
+    "font-subset",
+    "unicode-range",
+    "vite",
+    "vite-plugin",
+    "woff2"
+  ],
+  "homepage": "https://github.com/syhily/font-shard/tree/main/packages/vite-font-shard#readme",
+  "bugs": {
+    "url": "https://github.com/syhily/font-shard/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Yufan Sheng <syhily@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syhily/font-shard.git",
+    "directory": "packages/vite-font-shard"
+  },
+  "files": [
+    "dist/",
+    "LICENSE",
+    "CREDIT",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "tsc --noEmit",
+    "pack:check": "pnpm pack --dry-run",
+    "prepublishOnly": "pnpm run build",
+    "test": "vitest run tests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "font-shard": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

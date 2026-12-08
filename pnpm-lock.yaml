@@ -181,40 +181,101 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@napi-rs/cli':
+      specifier: ^3.12.0
+      version: 3.12.0
+    '@playwright/test':
+      specifier: ^1.65.2
+      version: 1.65.2
+    '@types/node':
+      specifier: ^26.6.11
+      version: 26.6.11
+    opencc-js:
+      specifier: ^1.4.2
+      version: 1.4.2
+    oxfmt:
+      specifier: ^0.82.0
+      version: 0.82.0
+    sharp:
+      specifier: ^0.35.6
+      version: 0.35.6
+    typescript:
+      specifier: ^7.0.2
+      version: 7.0.2
+    vite:
+      specifier: ^8.0.0
+      version: 8.4.1
+    vite-node:
+      specifier: ^6.0.0
+      version: 6.0.0
+    vitest:
+      specifier: ^5.1.2
+      version: 5.1.2
+    zod:
+      specifier: ^4.6.7
+      version: 4.6.7
+
 importers:
 
   .:
     devDependencies:
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.82.0
+
+  packages/font-shard:
+    devDependencies:
       '@napi-rs/cli':
-        specifier: ^3.12.0
+        specifier: 'catalog:'
         version: 3.12.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@types/node@26.6.11)
       '@playwright/test':
-        specifier: ^1.65.2
+        specifier: 'catalog:'
         version: 1.65.2
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 'catalog:'
         version: 26.6.11
       opencc-js:
-        specifier: ^1.4.2
+        specifier: 'catalog:'
         version: 1.4.2
       oxfmt:
-        specifier: ^0.82.0
+        specifier: 'catalog:'
         version: 0.82.0
       sharp:
-        specifier: ^0.35.6
+        specifier: 'catalog:'
         version: 0.35.6(@types/node@26.6.11)
       typescript:
-        specifier: ^7.0.2
+        specifier: 'catalog:'
         version: 7.0.2
       vite-node:
-        specifier: ^6.0.0
+        specifier: 'catalog:'
         version: 6.0.0(@types/node@26.6.11)
       vitest:
-        specifier: ^5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
       zod:
-        specifier: ^4.6.7
+        specifier: 'catalog:'
         version: 4.6.7
+
+  packages/vite-font-shard:
+    dependencies:
+      font-shard:
+        specifier: workspace:*
+        version: link:../font-shard
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.1(@types/node@26.6.11)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
 
 packages:
 

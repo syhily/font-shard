@@ -68,8 +68,16 @@ const previousSchema = z.looseObject({
   stages: z.record(z.string(), z.string().trim().nullable()),
 })
 
-const MEASURED_PATHS = ['src/', 'scripts/', 'tests/', 'Cargo.toml', 'Cargo.lock', 'build.rs', 'rust-toolchain.toml']
-const GENERATED_PATHS = ['BENCHMARK.md', 'benchmark/']
+const MEASURED_PATHS = [
+  'packages/font-shard/src/',
+  'packages/font-shard/scripts/',
+  'packages/font-shard/tests/',
+  'packages/font-shard/Cargo.toml',
+  'packages/font-shard/Cargo.lock',
+  'packages/font-shard/build.rs',
+  'packages/font-shard/rust-toolchain.toml',
+]
+const GENERATED_PATHS = ['packages/font-shard/BENCHMARK.md', 'packages/font-shard/benchmark/']
 
 export function parsePreviousResults(json: string): BenchmarkResults {
   const parsed = previousSchema.safeParse(JSON.parse(json))
