@@ -199,6 +199,34 @@ pnpm pack:check # inspect the npm tarball without publishing
 
 See [BENCHMARK.md](./BENCHMARK.md) for performance measurements and reproduction instructions.
 
+## Release versioning
+
+The root `package.json` is the single version source. Git tags trigger releases; CI never rewrites or commits version
+changes. The Cargo package version must match because it is embedded in generated CSS and native build metadata.
+
+Before publishing, CI verifies all of the following:
+
+- `package.json` contains a valid semantic version.
+- `Cargo.toml` has exactly the same version.
+- A release tag is exactly `v<package.json version>`, such as `v1.1.0` for version `1.1.0`.
+- Stable versions publish to the npm `latest` dist-tag; prereleases such as `1.1.0-next.1` publish to `next`.
+
+Run the same source check locally with:
+
+```sh
+pnpm release:check
+```
+
+To check a planned release tag before pushing it:
+
+```sh
+RELEASE_TAG=v1.1.0 pnpm release:check
+```
+
+For a release, update both manifests in one commit, push `main`, create the matching `v*` tag, and push that tag. A
+mismatch fails before the native build matrix or any npm publish step. Platform package versions and the root package's
+`optionalDependencies` are generated from the root version only inside the release runner.
+
 ## Origin and credits
 
 `font-shard` originated from [KonghaYao/cn-font-split](https://github.com/KonghaYao/cn-font-split), created by

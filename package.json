@@ -67,6 +67,7 @@
     "pagecost:report": "cargo test --release --test page_cost page_cost_font_report -- --ignored --nocapture",
     "pagecost:sweep": "cargo test --release --features bench --test page_cost page_cost_lambda_sweep -- --ignored --nocapture",
     "prepublishOnly": "napi pre-publish -t npm",
+    "release:check": "vite-node scripts/check-release-version.ts",
     "scripts:test": "vitest run tests/unit",
     "smoke": "node scripts/smoke.mjs",
     "test": "cargo test && pnpm run scripts:test",
