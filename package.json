@@ -1,0 +1,90 @@
+{
+  "name": "font-shard",
+  "version": "1.0.0",
+  "description": "High-performance font subsetting and slicing for CJK and other large fonts, powered by Rust and Node-API.",
+  "keywords": [
+    "chinese-font",
+    "cjk",
+    "font",
+    "font-split",
+    "font-subset",
+    "fonts",
+    "napi",
+    "rust",
+    "unicode-range",
+    "woff2"
+  ],
+  "homepage": "https://github.com/syhily/font-shard#readme",
+  "bugs": {
+    "url": "https://github.com/syhily/font-shard/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Yufan Sheng <syhily@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syhily/font-shard.git"
+  },
+  "files": [
+    "dist/",
+    "LICENSE",
+    "CREDIT",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/binding.js",
+  "types": "./dist/binding.d.ts",
+  "imports": {
+    "#scripts/*": "./scripts/*",
+    "#tests/*": "./tests/*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/binding.d.ts",
+      "default": "./dist/binding.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "bench": "vite-node scripts/bench.ts",
+    "build": "node scripts/clean.mjs && napi build --platform --release --esm --js-package-name font-shard --js binding.js --dts binding.d.ts --output-dir dist",
+    "cjk-tables:generate": "vite-node scripts/gen-cjk-tables.ts",
+    "cjk-tables:update": "pnpm run cjk-tables:generate && pnpm run test && pnpm run build",
+    "corpus:build": "vite-node scripts/corpus.ts build",
+    "corpus:download": "vite-node scripts/corpus.ts download",
+    "corpus:generate": "vite-node scripts/corpus.ts generate",
+    "corpus:update": "pnpm run corpus:generate && pnpm run test && pnpm run build",
+    "fixture:blog": "vite-node scripts/corpus.ts blog-pages",
+    "fmt": "oxfmt -c oxfmt.config.ts --write",
+    "fmt:check": "oxfmt -c oxfmt.config.ts --check",
+    "lint": "cargo fmt --check && cargo clippy --all-targets -- -D warnings && pnpm run typecheck",
+    "pack:check": "npm pack --dry-run",
+    "pagecost:report": "cargo test --release --test page_cost page_cost_font_report -- --ignored --nocapture",
+    "pagecost:sweep": "cargo test --release --features bench --test page_cost page_cost_lambda_sweep -- --ignored --nocapture",
+    "scripts:test": "vitest run tests/unit",
+    "test": "cargo test && pnpm run scripts:test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.12.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "opencc-js": "^1.4.2",
+    "oxfmt": "^0.82.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "napi": {
+    "binaryName": "font-shard",
+    "dtsHeader": "/* oxlint-disable no-duplicate-type-constituents */\n/* oxfmt-ignore */"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "pnpm@12.26.0"
+}
