@@ -1,6 +1,6 @@
 {
   "name": "font-shard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "High-performance font subsetting and slicing for CJK and other large fonts, powered by Rust and Node-API.",
   "keywords": [
     "chinese-font",
