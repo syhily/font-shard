@@ -10,6 +10,7 @@ import type { FontShardFont, FontShardOptions } from './types'
 
 const DEV_PREFIX = '/@font-shard'
 const STYLE_FILE = 'styles.css'
+const DEFAULT_FALLBACK = ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'] as const
 
 interface PreparedAsset {
   data: Buffer
@@ -38,6 +39,10 @@ function validateOptions(options: FontShardOptions): void {
       throw new Error('vite-font-shard directory must be a non-empty relative path inside build.assetsDir')
     }
   }
+  const fallback = typeof options.fallback === 'string' ? [options.fallback] : options.fallback
+  if (fallback !== undefined && (fallback.length === 0 || fallback.some((family) => family.trim() === ''))) {
+    throw new Error('vite-font-shard fallback must contain non-empty font family values')
+  }
   const fonts = new Set<string>()
   for (const font of options.fonts) {
     if (font.src.trim() === '' || font.family.trim() === '') {
@@ -58,6 +63,22 @@ function slug(value: string): string {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'font'
   )
+}
+
+function fontVariables(options: FontShardOptions): string {
+  const fallback = (
+    typeof options.fallback === 'string' ? [options.fallback] : (options.fallback ?? DEFAULT_FALLBACK)
+  ).join(', ')
+  const families = [...new Set(options.fonts.map((font) => font.family))]
+  const declarations = [`--font-shard:${[...families.map((family) => JSON.stringify(family)), fallback].join(', ')}`]
+  const variables = new Set<string>()
+  for (const font of options.fonts) {
+    const name = `--font-shard-${slug(font.family)}`
+    if (variables.has(name)) continue
+    variables.add(name)
+    declarations.push(`${name}:${JSON.stringify(font.family)}, ${fallback}`)
+  }
+  return `:root{${declarations.join(';')};}`
 }
 
 function contentType(fileName: string): string {
@@ -124,6 +145,10 @@ export function createFontShardPlugin(options: FontShardOptions): Plugin {
       }
       fonts.push({ cssFileName, devCssPath: `${DEV_PREFIX}/${id}/${STYLE_FILE}` })
     }
+    const firstFont = fonts[0]!
+    const stylesheet = assets.find((asset) => asset.fileName === firstFont.cssFileName)!
+    stylesheet.data = Buffer.concat([stylesheet.data, Buffer.from(fontVariables(options))])
+    devFiles.set(firstFont.devCssPath, stylesheet.data)
     return { assets, devFiles, fonts }
   }
 

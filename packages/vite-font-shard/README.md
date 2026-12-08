@@ -43,19 +43,37 @@ export default defineConfig({
 })
 ```
 
-Use the family normally in application CSS:
+Use the generated default font stack anywhere without repeating the family name:
 
 ```css
 body {
-  font-family: 'Source Han Sans SC', sans-serif;
+  font-family: var(--font-shard);
 }
 ```
+
+For one specific configured font, use its family-based variable:
+
+```css
+.editor {
+  font-family: var(--font-shard-source-han-sans-sc);
+}
+```
+
+The same variables work in inline styles and JavaScript:
+
+```js
+document.body.style.fontFamily = 'var(--font-shard)'
+```
+
+The plugin appends a `:root` rule to the automatically injected stylesheet. `--font-shard` contains every configured
+family in array order followed by the fallback stack. Each `--font-shard-<family-slug>` contains one family followed by
+the fallback stack. No JavaScript runtime import or automatic element styling is added.
 
 During `vite build`, the plugin:
 
 1. Reads and splits each configured font with `font-shard`.
 2. Emits content-hashed WOFF2 files into the Vite bundle.
-3. Emits a `styles.css` containing `@font-face` and `unicode-range` rules.
+3. Emits a `styles.css` containing `@font-face`, `unicode-range`, and generated font-family variables.
 4. Injects a stylesheet link into transformed HTML entries.
 
 The default output resembles:
@@ -79,11 +97,15 @@ deployment bases.
 
 ### `fontShard(options)`
 
-| Option      | Type              | Default   | Description                                                  |
-| ----------- | ----------------- | --------- | ------------------------------------------------------------ |
-| `fonts`     | `FontShardFont[]` | required  | Fonts to split. At least one is required.                    |
-| `directory` | `string`          | `'fonts'` | Output directory relative to Vite's `build.assetsDir`.       |
-| `inject`    | `boolean`         | `true`    | Inject stylesheet links into HTML entries processed by Vite. |
+| Option      | Type                 | Default      | Description                                                  |
+| ----------- | -------------------- | ------------ | ------------------------------------------------------------ |
+| `fonts`     | `FontShardFont[]`    | required     | Fonts to split. At least one is required.                    |
+| `directory` | `string`             | `'fonts'`    | Output directory relative to Vite's `build.assetsDir`.       |
+| `inject`    | `boolean`            | `true`       | Inject stylesheet links into HTML entries processed by Vite. |
+| `fallback`  | `string \| string[]` | System stack | Families appended to every generated CSS variable.           |
+
+The default fallback stack is `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`. Override it with
+`fallback: ['ui-serif', 'serif']` or a preformatted string.
 
 Each entry in `fonts` accepts:
 

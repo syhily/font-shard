@@ -15,4 +15,5 @@ export interface FontShardOptions {
   fonts: readonly FontShardFont[]
   directory?: string
   inject?: boolean
+  fallback?: string | readonly string[]
 }
