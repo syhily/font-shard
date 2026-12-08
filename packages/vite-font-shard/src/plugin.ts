@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { posix, resolve, relative } from 'node:path'
 import { normalizePath } from 'vite'
 
-import type { FontShardFont, FontShardOptions } from './index'
+import type { FontShardFont, FontShardOptions } from './types'
 
 const DEV_PREFIX = '/@font-shard'
 const STYLE_FILE = 'styles.css'

@@ -1,24 +1,10 @@
-import type { FontSplitOptions } from 'font-shard'
 import type { Plugin } from 'vite'
+
+import type { FontShardOptions } from './types'
 
 import { createFontShardPlugin } from './plugin'
 
-export type FontShardSplitOptions = Omit<FontSplitOptions, 'css' | 'renameOutputFont'>
-
-export interface FontShardFont {
-  src: string
-  family: string
-  weight?: string | number
-  style?: string
-  display?: string
-  split?: FontShardSplitOptions
-}
-
-export interface FontShardOptions {
-  fonts: readonly FontShardFont[]
-  directory?: string
-  inject?: boolean
-}
+export type { FontShardFont, FontShardOptions, FontShardSplitOptions } from './types'
 
 export function fontShard(options: FontShardOptions): Plugin {
   return createFontShardPlugin(options)
