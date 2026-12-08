@@ -95,7 +95,7 @@ jobs:
             ~/.napi-rs
             target/
           key: ${{ matrix.settings.target }}-cargo-${{ matrix.settings.host }}
-      - uses: mlugg/setup-zig@v2
+      - uses: xyzzylabs/setup-zig@v1
         if: ${{ contains(matrix.settings.target, 'musl') || matrix.settings.target == 'aarch64-unknown-linux-gnu' }}
         with:
           version: 0.15.2
