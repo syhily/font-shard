@@ -20,7 +20,7 @@ JavaScript thread; the JavaScript API returns a promise.
 
 ## Requirements
 
-- Node.js 18.17 or newer.
+- Node.js 22 or newer.
 - A supported prebuilt platform: macOS x64/arm64, Windows x64/arm64, or Linux x64/arm64 with glibc/musl.
 
 The npm package is ESM-only. Your package manager installs only the small runtime package matching your operating
