@@ -209,8 +209,8 @@ jobs:
         working-directory: packages/font-shard
         run: |
           npm config set provenance true
-          pnpm publish --access public --tag ${{ steps.release-version.outputs.npm-tag }}
-          pnpm --filter vite-font-shard publish --access public --tag ${{ steps.release-version.outputs.npm-tag }}
+          pnpm publish --no-git-checks --access public --tag ${{ steps.release-version.outputs.npm-tag }}
+          pnpm --filter vite-font-shard publish --no-git-checks --access public --tag ${{ steps.release-version.outputs.npm-tag }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
