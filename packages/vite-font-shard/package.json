@@ -1,6 +1,6 @@
 {
   "name": "vite-font-shard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Split large fonts into browser-ready WOFF2 shards during Vite development and builds.",
   "keywords": [
     "cjk",
