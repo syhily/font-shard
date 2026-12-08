@@ -20,12 +20,12 @@ JavaScript thread; the JavaScript API returns a promise.
 
 ## Requirements
 
-- Node.js 18 or newer.
-- A platform with a prebuilt native binary. Version 1.0.0 includes a prebuilt binary for **macOS x64**. For another
-  platform, clone the repository and [build from source](#build-from-source).
+- Node.js 18.17 or newer.
+- A supported prebuilt platform: macOS x64/arm64, Windows x64/arm64, or Linux x64/arm64 with glibc/musl.
 
-The npm package is ESM-only. No `node-gyp`, Python, or Rust installation is needed when using a supported prebuilt
-binary.
+The npm package is ESM-only. Your package manager installs only the small runtime package matching your operating
+system, CPU, and libc. No `node-gyp`, Python, Rust, install-time binary download, or compiler is needed. For an
+unsupported platform, clone the repository and [build from source](#build-from-source).
 
 ## Install
 

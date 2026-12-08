@@ -1,0 +1,49 @@
+{
+  "name": "font-shard-linux-x64-gnu",
+  "version": "1.0.0",
+  "description": "High-performance font subsetting and slicing for CJK and other large fonts, powered by Rust and Node-API.",
+  "keywords": [
+    "chinese-font",
+    "cjk",
+    "font",
+    "font-split",
+    "font-subset",
+    "fonts",
+    "napi",
+    "rust",
+    "unicode-range",
+    "woff2"
+  ],
+  "homepage": "https://github.com/syhily/font-shard#readme",
+  "bugs": {
+    "url": "https://github.com/syhily/font-shard/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Yufan Sheng <syhily@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syhily/font-shard.git"
+  },
+  "files": [
+    "font-shard.linux-x64-gnu.node",
+    "LICENSE",
+    "CREDIT"
+  ],
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "libc": [
+    "glibc"
+  ],
+  "main": "font-shard.linux-x64-gnu.node",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

@@ -25,7 +25,8 @@
     "url": "git+https://github.com/syhily/font-shard.git"
   },
   "files": [
-    "dist/",
+    "dist/binding.js",
+    "dist/binding.d.ts",
     "LICENSE",
     "CREDIT",
     "README.md"
@@ -45,9 +46,11 @@
     "./package.json": "./package.json"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
+    "artifacts": "napi artifacts",
     "bench": "vite-node scripts/bench.ts",
     "build": "node scripts/clean.mjs && napi build --platform --release --esm --js-package-name font-shard --js binding.js --dts binding.d.ts --output-dir dist",
     "cjk-tables:generate": "vite-node scripts/gen-cjk-tables.ts",
@@ -60,10 +63,12 @@
     "fmt": "oxfmt -c oxfmt.config.ts --write",
     "fmt:check": "oxfmt -c oxfmt.config.ts --check",
     "lint": "cargo fmt --check && cargo clippy --all-targets -- -D warnings && pnpm run typecheck",
-    "pack:check": "npm pack --dry-run",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
     "pagecost:report": "cargo test --release --test page_cost page_cost_font_report -- --ignored --nocapture",
     "pagecost:sweep": "cargo test --release --features bench --test page_cost page_cost_lambda_sweep -- --ignored --nocapture",
+    "prepublishOnly": "napi pre-publish -t npm",
     "scripts:test": "vitest run tests/unit",
+    "smoke": "node scripts/smoke.mjs",
     "test": "cargo test && pnpm run scripts:test",
     "typecheck": "tsc --noEmit"
   },
@@ -81,10 +86,20 @@
   },
   "napi": {
     "binaryName": "font-shard",
-    "dtsHeader": "/* oxlint-disable no-duplicate-type-constituents */\n/* oxfmt-ignore */"
+    "dtsHeader": "/* oxlint-disable no-duplicate-type-constituents */\n/* oxfmt-ignore */",
+    "targets": [
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc",
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-unknown-linux-musl",
+      "aarch64-unknown-linux-musl"
+    ]
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.17.0"
   },
   "packageManager": "pnpm@12.26.0"
 }

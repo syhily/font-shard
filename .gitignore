@@ -3,4 +3,6 @@ target/
 dist/
 .cache/
 *.tgz
+*.node
+artifacts/
 .DS_Store
