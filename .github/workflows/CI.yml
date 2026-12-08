@@ -32,6 +32,11 @@ jobs:
       - run: pnpm run test
       - run: pnpm run build
       - run: pnpm run smoke
+      - uses: actions/upload-artifact@v7
+        with:
+          name: javascript-binding
+          path: dist/binding.*
+          if-no-files-found: error
 
   build:
     name: Build ${{ matrix.settings.target }}
@@ -100,7 +105,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: bindings-${{ matrix.settings.target }}
-          path: dist/font-shard.*.node
+          path: dist/
           if-no-files-found: error
 
   test-bindings:
@@ -138,6 +143,12 @@ jobs:
             target: aarch64-unknown-linux-musl
             architecture: arm64
             musl: true
+        exclude:
+          - node: 18
+            settings:
+              host: windows-11-arm
+              target: aarch64-pc-windows-msvc
+              architecture: arm64
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -183,6 +194,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: artifacts
+      - run: mkdir -p dist && cp artifacts/javascript-binding/binding.* dist/
       - run: pnpm run artifacts
       - run: node scripts/prepare-release.mjs --require-all
       - run: pnpm exec napi pre-publish --dry-run --tag-style npm --root-publisher npm
