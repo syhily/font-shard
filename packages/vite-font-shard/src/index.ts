@@ -1,7 +1,7 @@
 import type { FontSplitOptions } from 'font-shard'
 import type { Plugin } from 'vite'
 
-import { createFontShardPlugin } from './plugin.js'
+import { createFontShardPlugin } from './plugin'
 
 export type FontShardSplitOptions = Omit<FontSplitOptions, 'css' | 'renameOutputFont'>
 
